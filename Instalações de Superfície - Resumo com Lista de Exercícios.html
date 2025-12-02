@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo para Prova - Processamento Primário e Instalações de Superfície</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #00a859 0%, #1e88e5 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #00a859;
+        }
+        
+        .section h2 {
+            color: #1976d2;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 10px;
+        }
+        
+        .section h3 {
+            color: #388e3c;
+            margin: 20px 0 10px 0;
+            font-size: 1.4em;
+        }
+        
+        .important-term {
+            background: linear-gradient(120deg, #ffeb3b 0%, #fff59d 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #e65100;
+            border: 1px solid #ffc107;
+        }
+        
+        .critical-term {
+            background: linear-gradient(120deg, #ffcdd2 0%, #ef9a9a 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #c62828;
+            border: 1px solid #f44336;
+        }
+        
+        .definition-box {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .formula-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffcc80 100%);
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .quiz-section {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-left: 4px solid #9c27b0;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 12px;
+        }
+        
+        .quiz-title {
+            color: #6a1b9a;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .question {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #9c27b0;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: #4a148c;
+        }
+        
+        .options {
+            margin: 10px 0;
+        }
+        
+        .option {
+            margin: 8px 0;
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #dee2e6;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .answer {
+            background: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 2px solid #4caf50;
+            display: none;
+        }
+        
+        .answer.show {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .show-answer-btn {
+            background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .show-answer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(156, 39, 176, 0.4);
+        }
+        
+        .correct-answer {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .key-points {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .key-points h4 {
+            color: #e65100;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        ul {
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #00a859 0%, #1e88e5 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .nav-menu a {
+            display: block;
+            color: #1976d2;
+            text-decoration: none;
+            padding: 5px 10px;
+            margin: 2px 0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .nav-menu a:hover {
+            background: #1976d2;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-menu">
+        <strong>Navegação:</strong>
+        <a href="#conceitos">Conceitos Básicos</a>
+        <a href="#fpso">FPSO</a>
+        <a href="#elevacao">Elevação de Petróleo</a>
+        <a href="#planta">Planta de Processo</a>
+        <a href="#instalacoes">Instalações</a>
+        <a href="#classificacao">Classificação de Áreas</a>
+        <a href="#manifold">Manifold e Headers</a>
+        <a href="#quiz-vf">Quiz V/F</a>
+        <a href="#quiz-mult">Quiz Múltipla Escolha</a>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎓 RESUMO PARA PROVA</h1>
+            <p>Processamento Primário e Instalações de Superfície</p>
+            <p><strong>ACAD-PPRG - Universidade Petrobras</strong></p>
+        </div>
+
+        <!-- CONCEITOS BÁSICOS -->
+        <div class="section" id="conceitos">
+            <h2>📚 CONCEITOS BÁSICOS</h2>
+            
+            <div class="definition-box">
+                <h3>Processamento Primário de Fluidos</h3>
+                <p>Conjunto de operações realizadas nas <span class="important-term">Plantas de Processo</span> das instalações de produção (onshore e offshore) para:</p>
+                <ul>
+                    <li>Promover a <span class="critical-term">separação</span> do óleo, gás natural e água produzida</li>
+                    <li><span class="critical-term">Tratar hidrocarbonetos</span> para envio às refinarias e UPGNs</li>
+                    <li><span class="critical-term">Tratar água produzida</span> para padrões de descarte/reinjeção</li>
+                    <li><span class="critical-term">Captar e tratar água do mar</span> para injeção no reservatório</li>
+                </ul>
+            </div>
+
+            <div class="key-points">
+                <h4>🎯 TERMOS ESSENCIAIS PARA PROVA:</h4>
+                <ul>
+                    <li><span class="important-term">Flowlines</span>: dutos horizontais no leito marinho</li>
+                    <li><span class="important-term">Risers</span>: dutos verticais do leito marinho até a plataforma</li>
+                    <li><span class="important-term">Linha de produção</span>: conjunto flowline + riser</li>
+                    <li><span class="important-term">Topside</span>: instalações sobre o convés principal</li>
+                    <li><span class="important-term">Main deck</span>: convés principal da plataforma</li>
+                    <li><span class="important-term">Manifold</span>: módulo de recebimento, alinhamento, coleta e exportação</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FPSO -->
+        <div class="section" id="fpso">
+            <h2>🚢 FPSO (Floating Production Storage and Offloading)</h2>
+            
+            <div class="formula-box">
+                <strong>DEFINIÇÃO:</strong> Navio-plataforma que produz, armazena e transfere petróleo e gás
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Valor Típico</th>
+                        <th>Observação</th>
+                    </tr>
+                    <tr>
+                        <td>Acomodação</td>
+                        <td>até 160 pessoas</td>
+                        <td>Capacidade de tripulação</td>
+                    </tr>
+                    <tr>
+                        <td>Dutos conectados</td>
+                        <td>350 km</td>
+                        <td>Flexíveis e rígidos</td>
+                    </tr>
+                    <tr>
+                        <td>Profundidade média</td>
+                        <td>2.000 m</td>
+                        <td>Instalação dos dutos</td>
+                    </tr>
+                    <tr>
+                        <td>Produção de óleo</td>
+                        <td>180.000 bbl/dia</td>
+                        <td>Capacidade típica</td>
+                    </tr>
+                    <tr>
+                        <td>Processamento de gás</td>
+                        <td>6 milhões m³/dia</td>
+                        <td>Capacidade típica</td>
+                    </tr>
+                    <tr>
+                        <td>Comprimento</td>
+                        <td>330 m</td>
+                        <td>3 campos de futebol</td>
+                    </tr>
+                    <tr>
+                        <td>Peso</td>
+                        <td>65.300 t</td>
+                        <td>143 Boeing 747-800</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- ELEVAÇÃO DE PETRÓLEO -->
+        <div class="section" id="elevacao">
+            <h2>⬆️ ELEVAÇÃO DE PETRÓLEO</h2>
+
+            <div class="two-column">
+                <div>
+                    <h3>Dutos Flexíveis</h3>
+                    <div class="definition-box">
+                        <ul>
+                            <li><span class="important-term">Catenária livre</span></li>
+                            <li>Diâmetro < 4"</li>
+                            <li>Linhas de serviço</li>
+                            <li>Umbilicais eletro-hidráulicos</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <h3>Dutos Rígidos</h3>
+                    <div class="definition-box">
+                        <ul>
+                            <li><span class="important-term">Lazy-wave</span></li>
+                            <li>Diâmetro 6" a 8"</li>
+                            <li>Produção e injeção</li>
+                            <li>Maior robustez</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h3>⚠️ PROBLEMA NO PRÉ-SAL (IMPORTANTE PARA PROVA)</h3>
+                <p>Dutos flexíveis apresentaram problemas devido ao <span class="critical-term">alto teor de CO₂</span> que causou:</p>
+                <ul>
+                    <li>Formação de <span class="critical-term">ácido carbônico</span></li>
+                    <li><span class="critical-term">Stress Corrosion Cracking (SCCCO₂)</span></li>
+                    <li>Impacto na vida útil dos dutos</li>
+                    <li>Solução: uso de <span class="important-term">dutos rígidos</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PLANTA DE PROCESSO -->
+        <div class="section" id="planta">
+            <h2>🏭 PLANTA DE PROCESSO</h2>
+
+            <div class="definition-box">
+                <h3>FUNÇÕES PRINCIPAIS:</h3>
+                <ul>
+                    <li><span class="critical-term">Separar</span> o petróleo nos fluidos produzidos</li>
+                    <li><span class="critical-term">Adequar o óleo</span> para exportação (BS&W e salinidade)</li>
+                    <li><span class="critical-term">Comprimir e adequar</span> a qualidade do gás</li>
+                    <li><span class="critical-term">Adequar água produzida</span> para descarte/reinjeção</li>
+                    <li><span class="critical-term">Tratar água do mar</span> para injeção</li>
+                    <li><span class="critical-term">Medir produção</span> dos poços (teste)</li>
+                </ul>
+            </div>
+
+            <div class="formula-box">
+                <strong>SEQUÊNCIA DE PROCESSAMENTO:</strong><br>
+                Separação Gravitacional → Tratamento de Óleo → Estabilização → Exportação
+            </div>
+        </div>
+
+        <!-- INSTALAÇÕES -->
+        <div class="section" id="instalacoes">
+            <h2>🏗️ INSTALAÇÕES DE SUPERFÍCIE</h2>
+
+            <div class="key-points">
+                <h4>ORIENTAÇÃO NÁUTICA (CAIR NA PROVA!):</h4>
+                <ul>
+                    <li><span class="critical-term">PROA</span>: parte dianteira da embarcação</li>
+                    <li><span class="critical-term">POPA</span>: parte traseira da embarcação</li>
+                    <li><span class="critical-term">BOMBORDO</span>: lado esquerdo</li>
+                    <li><span class="critical-term">BORESTE</span>: lado direito</li>
+                </ul>
+            </div>
+
+            <div class="definition-box">
+                <h3>MÓDULOS:</h3>
+                <p>O <span class="important-term">topside</span> é constituído de módulos (conjuntos de equipamentos) instalados acima do <span class="important-term">main deck</span></p>
+                <ul>
+                    <li>Plataformas complexas: cerca de <span class="critical-term">20 módulos</span></li>
+                    <li>Construídos simultaneamente em diversos estaleiros</li>
+                    <li>Montagem por processo de <span class="important-term">lifting</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CLASSIFICAÇÃO DE ÁREAS -->
+        <div class="section" id="classificacao">
+            <h2>⚠️ CLASSIFICAÇÃO DE ÁREAS</h2>
+
+            <div class="table-responsive">
+                <table>
+                    <tr>
+                        <th>Zona</th>
+                        <th>Característica</th>
+                        <th>Exemplo</th>
+                        <th>Raio</th>
+                    </tr>
+                    <tr>
+                        <td><span class="critical-term">Zona 0</span></td>
+                        <td>Atmosfera explosiva continuamente presente</td>
+                        <td>Interior de tanques/vasos</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><span class="critical-term">Zona 1</span></td>
+                        <td>Atmosfera explosiva possível em condições normais</td>
+                        <td>Imediações de vents</td>
+                        <td>1,5 m</td>
+                    </tr>
+                    <tr>
+                        <td><span class="critical-term">Zona 2</span></td>
+                        <td>Atmosfera explosiva não provável</td>
+                        <td>Área geral da planta</td>
+                        <td>3 m</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="warning-box">
+                <h3>REPRESENTAÇÃO NOS PLANOS:</h3>
+                <ul>
+                    <li><span class="important-term">Zona 0</span>: pontos (○○○)</li>
+                    <li><span class="important-term">Zona 1</span>: quadriculado (▤▤▤)</li>
+                    <li><span class="important-term">Zona 2</span>: listras (////)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- MANIFOLD E HEADERS -->
+        <div class="section" id="manifold">
+            <h2>🔧 MANIFOLD E HEADERS</h2>
+
+            <div class="two-column">
+                <div>
+                    <div class="definition-box">
+                        <h3>Header de Produção</h3>
+                        <ul>
+                            <li>Tubulação de <span class="critical-term">diâmetro elevado (20" ou mais)</span></li>
+                            <li>Coleta petróleo dos diversos poços</li>
+                            <li>Encaminha para Planta de Processo</li>
+                            <li>Local de dosagem de produtos químicos</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div name="definition-box">
+                        <h3>Válvulas Choke</h3>
+                        <ul>
+                            <li><span class="critical-term">Controle da vazão</span> dos fluidos</li>
+                            <li>Localizadas a <span class="important-term">jusante dos recebedores de pig</span></li>
+                            <li>Regulam a vazão antes dos headers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="definition-box">
+                <h3>Trem de Produção</h3>
+                <p>Conjunto de equipamentos em série responsáveis pela <span class="critical-term">separação e tratamento de fluidos</span></p>
+                <ul>
+                    <li><span class="important-term">Um trem</span>: unidades mais recentes</li>
+                    <li><span class="important-term">Dois trens</span>: cada um processa metade da vazão</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h3>SISTEMAS DE PIG (SEGURANÇA CRÍTICA)</h3>
+                <p>Existe <span class="critical-term">histórico de acidente fatal</span> em manobras com pigs!</p>
+                <ul>
+                    <li>Seguir sequenciamento de abertura</li>
+                    <li>Manter distância segura das tampas</li>
+                    <li>Observar demarcação no piso</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- QUIZ VERDADEIRO/FALSO -->
+        <div class="quiz-section" id="quiz-vf">
+            <div class="quiz-title">📝 QUIZ - VERDADEIRO OU FALSO</div>
+
+            <div class="question">
+                <div class="question-text">1. FPSO significa "Floating Production Storage and Offloading".</div>
+                <div class="options">
+                    <div class="option">( ) Verdadeiro</div>
+                    <div class="option">( ) Falso</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer1')">Mostrar Resposta</button>
+                <div class="answer" id="answer1">
+                    <span class="correct-answer">✅ VERDADEIRO</span> - FPSO é a sigla para "Floating Production Storage and Offloading", que significa navio-plataforma de produção, armazenamento e transferência.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">2. Flowlines são dutos verticais que conectam o leito marinho à plataforma.</div>
+                <div class="options">
+                    <div class="option">( ) Verdadeiro</div>
+                    <div class="option">( ) Falso</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer2')">Mostrar Resposta</button>
+                <div class="answer" id="answer2">
+                    <span class="correct-answer">❌ FALSO</span> - Flowlines são dutos <strong>horizontais</strong> no leito marinho. Os dutos <strong>verticais</strong> são chamados de <strong>risers</strong>.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">3. Dutos flexíveis apresentaram problemas no pré-sal devido ao alto teor de H₂S.</div>
+                <div class="options">
+                    <div class="option">( ) Verdadeiro</div>
+                    <div class="option">( ) Falso</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer3')">Mostrar Resposta</button>
+                <div class="answer" id="answer3">
+                    <span class="correct-answer">❌ FALSO</span> - Os problemas foram causados pelo alto teor de <strong>CO₂</strong> (dióxido de carbono), não H₂S. O CO₂ causou Stress Corrosion Cracking (SCCCO₂).
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">4. A Zona 1 de classificação de áreas tem raio típico de 1,5 metros.</div>
+                <div class="options">
+                    <div class="option">( ) Verdadeiro</div>
+                    <div class="option">( ) Falso</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer4')">Mostrar Resposta</button>
+                <div class="answer" id="answer4">
+                    <span class="correct-answer">✅ VERDADEIRO</span> - A Zona 1 tem raio típico de 1,5 m, enquanto a Zona 2 tem raio de 3 m.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">5. Headers de produção têm tipicamente diâmetro de 20 polegadas ou mais.</div>
+                <div class="options">
+                    <div class="option">( ) Verdadeiro</div>
+                    <div class="option">( ) Falso</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer5')">Mostrar Resposta</button>
+                <div class="answer" id="answer5">
+                    <span class="correct-answer">✅ VERDADEIRO</span> - Headers de produção são tubulações de elevado diâmetro, tipicamente 20" ou mais, para coletar a produção de diversos poços.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">6. Bombordo refere-se ao lado direito da embarcação.</div>
+                <div class="options">
+                    <div class="option">( ) Verdadeiro</div>
+                    <div class="option">( ) Falso</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer6')">Mostrar Resposta</button>
+                <div class="answer" id="answer6">
+                    <span class="correct-answer">❌ FALSO</span> - Bombordo é o lado <strong>esquerdo</strong> da embarcação. O lado direito é chamado de <strong>Boreste</strong>.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">7. Existe histórico de acidente fatal em operações com sistemas de pig.</div>
+                <div class="options">
+                    <div class="option">( ) Verdadeiro</div>
+                    <div class="option">( ) Falso</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answer7')">Mostrar Resposta</button>
+                <div class="answer" id="answer7">
+                    <span class="correct-answer">✅ VERDADEIRO</span> - Existe histórico de acidente fatal em manobras de abertura e fechamento de lançadores e recebedores de pig, por isso é necessário seguir procedimentos de segurança rigorosos.
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ MÚLTIPLA ESCOLHA -->
+        <div class="quiz-section" id="quiz-mult">
+            <div class="quiz-title">📋 QUIZ - MÚLTIPLA ESCOLHA</div>
+
+            <div class="question">
+                <div class="question-text">1. Qual é a capacidade típica de produção de óleo de um FPSO?</div>
+                <div class="options">
+                    <div class="option">a) 80.000 bbl/dia</div>
+                    <div class="option">b) 120.000 bbl/dia</div>
+                    <div class="option">c) 180.000 bbl/dia</div>
+                    <div class="option">d) 250.000 bbl/dia</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answerM1')">Mostrar Resposta</button>
+                <div class="answer" id="answerM1">
+                    <span class="correct-answer">✅ Resposta: C) 180.000 bbl/dia</span><br>
+                    Esta é a capacidade típica de produção de óleo mencionada para FPSOs, juntamente com 6 milhões m³/dia de gás.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">2. O que caracteriza a configuração "lazy-wave" em dutos submarinos?</div>
+                <div class="options">
+                    <div class="option">a) Duto completamente reto</div>
+                    <div class="option">b) Corcova realizada com equipamento, fazendo papel de boias</div>
+                    <div class="option">c) Duto em espiral</div>
+                    <div class="option">d) Duto com múltiplas curvas pequenas</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answerM2')">Mostrar Resposta</button>
+                <div class="answer" id="answerM2">
+                    <span class="correct-answer">✅ Resposta: B) Corcova realizada com equipamento, fazendo papel de boias</span><br>
+                    A configuração lazy-wave tem uma "barriga" (curva não contínua) criada com equipamentos que compensam o peso do duto.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">3. Qual zona de classificação de áreas representa locais onde a atmosfera explosiva está continuamente presente?</div>
+                <div class="options">
+                    <div class="option">a) Zona 0</div>
+                    <div class="option">b) Zona 1</div>
+                    <div class="option">c) Zona 2</div>
+                    <div class="option">d) Zona 3</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answerM3')">Mostrar Resposta</button>
+                <div class="answer" id="answerM3">
+                    <span class="correct-answer">✅ Resposta: A) Zona 0</span><br>
+                    Zona 0: atmosfera explosiva continuamente presente ou por longos períodos (ex: interior de tanques).
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">4. Quantos módulos típicamente possui uma plataforma complexa?</div>
+                <div class="options">
+                    <div class="option">a) Cerca de 10 módulos</div>
+                    <div class="option">b) Cerca de 15 módulos</div>
+                    <div class="option">c) Cerca de 20 módulos</div>
+                    <div class="option">d) Cerca de 25 módulos</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answerM4')">Mostrar Resposta</button>
+                <div class="answer" id="answerM4">
+                    <span class="correct-answer">✅ Resposta: C) Cerca de 20 módulos</span><br>
+                    As plataformas mais complexas atualmente possuem cerca de 20 módulos, construídos simultaneamente em diversos estaleiros.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">5. Qual é a principal função das válvulas choke?</div>
+                <div class="options">
+                    <div class="option">a) Separar óleo e gás</div>
+                    <div class="option">b) Controlar a vazão dos fluidos produzidos</div>
+                    <div class="option">c) Aquecer os fluidos</div>
+                    <div class="option">d) Medir a pressão dos poços</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answerM5')">Mostrar Resposta</button>
+                <div class="answer" id="answerM5">
+                    <span class="correct-answer">✅ Resposta: B) Controlar a vazão dos fluidos produzidos</span><br>
+                    As válvulas choke são utilizadas para controlar a vazão dos fluidos produzidos pelos poços.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">6. Em plataformas com dois trens de produção, cada trem processa:</div>
+                <div class="options">
+                    <div class="option">a) 25% da vazão total</div>
+                    <div class="option">b) 30% da vazão total</div>
+                    <div class="option">c) 40% da vazão total</div>
+                    <div class="option">d) 50% da vazão total</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answerM6')">Mostrar Resposta</button>
+                <div class="answer" id="answerM6">
+                    <span class="correct-answer">✅ Resposta: D) 50% da vazão total</span><br>
+                    Quando há dois trens operacionais, cada um pode processar metade (50%) da vazão de petróleo produzido.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">7. O que é o "manifold" em uma plataforma de petróleo?</div>
+                <div class="options">
+                    <div class="option">a) Sistema de ancoragem da plataforma</div>
+                    <div class="option">b) Módulo de recebimento, alinhamento, coleta e exportação de fluidos</div>
+                    <div class="option">c) Sistema de combate a incêndio</div>
+                    <div class="option">d) Equipamento de geração de energia</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answerM7')">Mostrar Resposta</button>
+                <div class="answer" id="answerM7">
+                    <span class="correct-answer">✅ Resposta: B) Módulo de recebimento, alinhamento, coleta e exportação de fluidos</span><br>
+                    Manifold é o nome do módulo da plataforma onde ocorre o recebimento, alinhamento, coleta e exportação de fluidos.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-text">8. Qual problema específico afetou os dutos flexíveis no pré-sal?</div>
+                <div class="options">
+                    <div class="option">a) Alta pressão</div>
+                    <div class="option">b) Baixa temperatura</div>
+                    <div class="option">c) Stress Corrosion Cracking devido ao CO₂</div>
+                    <div class="option">d) Formação de parafina</div>
+                </div>
+                <button class="show-answer-btn" onclick="toggleAnswer('answerM8')">Mostrar Resposta</button>
+                <div class="answer" id="answerM8">
+                    <span class="correct-answer">✅ Resposta: C) Stress Corrosion Cracking devido ao CO₂</span><br>
+                    O alto teor de CO₂ causou formação de ácido carbônico, resultando em Stress Corrosion Cracking (SCCCO₂).
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎯 DICAS FINAIS PARA A PROVA</h2>
+            <div class="key-points">
+                <h4>TÓPICOS MAIS PROVÁVEIS:</h4>
+                <ul>
+                    <li><span class="critical-term">Definições</span>: FPSO, flowlines, risers, manifold, headers</li>
+                    <li><span class="critical-term">Classificação de áreas</span>: Zonas 0, 1, 2 e suas características</li>
+                    <li><span class="critical-term">Orientação náutica</span>: proa, popa, bombordo, boreste</li>
+                    <li><span class="critical-term">Problemas do pré-sal</span>: CO₂ e SCCCO₂</li>
+                    <li><span class="critical-term">Capacidades típicas</span>: FPSO, diâmetros, quantidades</li>
+                    <li><span class="critical-term">Segurança</span>: riscos com sistemas de pig</li>
+                    <li><span class="critical-term">Processamento</span>: funções da planta de processo</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(answerId) {
+            const answer = document.getElementById(answerId);
+            const button = event.target;
+            
+            if (answer.classList.contains('show')) {
+                answer.classList.remove('show');
+                button.textContent = 'Mostrar Resposta';
+            } else {
+                answer.classList.add('show');
+                button.textContent = 'Ocultar Resposta';
+            }
+        }
+
+        // Smooth scrolling para links de navegação
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

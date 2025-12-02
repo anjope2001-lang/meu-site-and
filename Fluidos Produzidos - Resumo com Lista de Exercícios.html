@@ -1,0 +1,647 @@
+<details><summary>Raciocínio</summary>Vou modificar a lista de exercícios conforme solicitado:
+
+1. Remover a seção "GABARITO DOS EXERCÍCIOS"
+2. Adicionar mais questões de múltipla escolha (algumas já estão nesse formato, mas adicionarei mais)
+3. Adicionar questões discursivas
+
+Para as novas questões, vou focar nos tópicos principais do material:
+- Fluidos produzidos (gás natural, óleo, água produzida)
+- Associações de fases
+- Características de cada fluido
+- Problemas comuns no processamento primário
+- Tratamentos e processos
+
+Manterei o formato HTML e as funcionalidades de visualização das respostas já implementadas.</details>
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resumo: Fluidos Produzidos na Indústria de Petróleo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #004080;
+        }
+        h1 {
+            text-align: center;
+            padding-bottom: 5px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #004080;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #004080;
+            padding-bottom: 10px;
+        }
+        h2 {
+            border-left: 5px solid #004080;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        h3 {
+            margin-top: 25px;
+        }
+        .highlight {
+            background-color: #ffc;
+            font-weight: bold;
+            padding: 2px 4px;
+        }
+        .term {
+            color: #d14836;
+            font-weight: bold;
+        }
+        .formula {
+            background-color: #e6f3ff;
+            border-left: 4px solid #004080;
+            padding: 10px 15px;
+            margin: 15px 0;
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        th {
+            background-color: #004080;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .exercise {
+            background-color: #f0f7ff;
+            border: 1px solid #bed2e8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .exercise h3 {
+            margin-top: 0;
+            color: #004080;
+        }
+        .answer {
+            background-color: #e6ffe6;
+            border-left: 4px solid #006600;
+            padding: 10px 15px;
+            margin-top: 5px;
+            color: #006600;
+            font-weight: bold;
+            display: none;
+        }
+        .show-answer {
+            background-color: #004080;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            margin: 5px 0;
+            border-radius: 3px;
+        }
+        .hidden {
+            display: none;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .multiple-choice {
+            margin-bottom: 5px;
+        }
+        .discursive {
+            background-color: #fff3e6;
+            border-left: 4px solid #e67300;
+            padding: 10px 15px;
+            margin: 15px 0;
+        }
+    </style>
+    <script>
+        function toggleAnswer(id) {
+            var answer = document.getElementById('answer-'+id);
+            if (answer.style.display === "none" || answer.style.display === "") {
+                answer.style.display = "block";
+            } else {
+                answer.style.display = "none";
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>RESUMO: FLUIDOS PRODUZIDOS NA INDÚSTRIA DE PETRÓLEO</h1>
+        <div class="subtitle">Enildo Bernardes e Flávio Silva</div>
+        
+        <div class="section">
+            <h2>1. INTRODUÇÃO</h2>
+            <p>O <span class="term">petróleo</span> chega à superfície como uma <span class="term">mistura multifásica</span>. Uma unidade de produção processa a mistura dos fluidos produzidos de vários poços (<span class="term">blend</span>), podendo estes pertencerem a mais de um reservatório.</p>
+            
+            <p>Os <span class="term">fluidos produzidos</span> são obtidos a partir dessa mistura por <span class="term">separação gravitacional</span>, num dado tempo de residência. Uma vez separados, são encaminhados para os processos de tratamento subsequentes.</p>
+        </div>
+        
+        <div class="section">
+            <h2>2. ETAPAS DO PROCESSAMENTO PRIMÁRIO</h2>
+            <ol>
+                <li>Aquecer a mistura até a temperatura ótima de separação e/ou tratamento</li>
+                <li>Separar as fases óleo/gás natural/água produzida</li>
+                <li>Tratar cada uma das fases separadamente, enquadrando-as nas condições de:
+                    <ul>
+                        <li>Consumo (gás natural)</li>
+                        <li>Exportação (gás natural e óleo)</li>
+                        <li>Descarte/reinjeção (água produzida)</li>
+                    </ul>
+                </li>
+                <li>Dar o destino adequado a cada uma das correntes tratadas</li>
+            </ol>
+        </div>
+        
+        <div class="section">
+            <h2>3. ASSOCIAÇÕES DE FASES</h2>
+            <p>A turbulência durante o escoamento mistura as fases intimamente, originando as associações de fases:</p>
+            <ul>
+                <li><span class="term">Névoa:</span> Associação líquido-gás (gotículas menores que 100 μm)</li>
+                <li><span class="term">Espuma:</span> Associação gás-líquido</li>
+                <li><span class="term">Emulsão:</span> Associação líquido-líquido (gotículas entre 0,1 e 100 μm)</li>
+            </ul>
+            <p><span class="term">Sólidos:</span> Embora não sejam uma associação de fases, os sólidos se acumulam no fundo dos separadores e podem trazer grandes prejuízos.</p>
+            
+            <h3>DIFICULDADE DE SEPARAÇÃO</h3>
+            <ul>
+                <li><span class="term">Gás natural/óleo:</span> Grande diferença de densidade - separação relativamente fácil</li>
+                <li><span class="term">Óleo/água livre:</span> Separação relativamente fácil</li>
+                <li><span class="term">Emulsão:</span> Separação difícil - pode requerer desemulsificante, calor e/ou equipamentos apropriados</li>
+                <li><span class="term">Água dissolvida:</span> Pequena quantidade - presença tolerada no óleo</li>
+                <li><span class="term">Sólidos:</span> Areia, argila, produtos de corrosão, precipitados etc. - Necessidade de remoção do sistema</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>4. GÁS NATURAL</h2>
+            
+            <h3>COMPOSIÇÃO</h3>
+            <p>Principais elementos químicos: <span class="term">Hidrogênio</span>, <span class="term">Carbono</span>, <span class="term">Oxigênio</span>, <span class="term">Enxofre</span></p>
+            <p>Principais compostos: <span class="term">Hidrocarbonetos</span>, <span class="term">Gases ácidos</span> (corrosão), <span class="term">Água</span> (corrosão)</p>
+            
+            <h3>HIDRATO</h3>
+            <p>É formado pela combinação entre moléculas de água e gás natural em condições de <span class="highlight">baixa temperatura e alta pressão</span>. Pode se depositar em linhas de produção, injeção e exportação de gás natural.</p>
+            
+            <h3>H₂S - TOXICIDADE</h3>
+            <table>
+                <tr>
+                    <th>Concentração de H₂S (mg/m³)</th>
+                    <th>Efeitos</th>
+                </tr>
+                <tr>
+                    <td>0,01 - 0,15</td>
+                    <td>Limite da detecção do odor</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Máxima concentração permitida para exposição prolongada</td>
+                </tr>
+                <tr>
+                    <td>100 - 150</td>
+                    <td>Pode causar enjoos e fraqueza após 1 hora</td>
+                </tr>
+                <tr>
+                    <td>> 200</td>
+                    <td>Perigoso após 1 hora</td>
+                </tr>
+                <tr>
+                    <td>> 600</td>
+                    <td>Fatal após 30 minutos</td>
+                </tr>
+                <tr>
+                    <td>> 1000</td>
+                    <td>Morte imediata</td>
+                </tr>
+            </table>
+            
+            <h3>TEOR DE PESADOS DO GÁS NATURAL</h3>
+            <ul>
+                <li><span class="term">Gás rico:</span> [C3+] ≥ 7% (em volume)</li>
+                <li><span class="term">Gás pobre:</span> [C3+] < 7% (em volume)</li>
+            </ul>
+            <p>O potencial de produção de GLP está diretamente ligado à riqueza do gás natural processado. Os componentes principais do GLP são o propano (C3) e o butano (C4).</p>
+        </div>
+        
+        <div class="section">
+            <h2>5. ÓLEO</h2>
+            
+            <h3>CARACTERÍSTICAS IMPORTANTES</h3>
+            <ul>
+                <li><span class="term">Grau API</span></li>
+                <li><span class="term">Viscosidade</span></li>
+                <li><span class="term">Teor de parafinas</span></li>
+                <li><span class="term">Teor de agentes emulsificantes</span></li>
+            </ul>
+            
+            <h3>GRAU API - CLASSIFICAÇÃO</h3>
+            <table>
+                <tr>
+                    <th>Grau API</th>
+                    <th>Classificação</th>
+                </tr>
+                <tr>
+                    <td>Maior que 40</td>
+                    <td>Extraleve</td>
+                </tr>
+                <tr>
+                    <td>Entre 33 e 40</td>
+                    <td>Leve</td>
+                </tr>
+                <tr>
+                    <td>Entre 27 e 33</td>
+                    <td>Médio</td>
+                </tr>
+                <tr>
+                    <td>Entre 19 e 27</td>
+                    <td>Pesado</td>
+                </tr>
+                <tr>
+                    <td>Entre 15 e 19</td>
+                    <td>Extrapesado</td>
+                </tr>
+                <tr>
+                    <td>Menor que 15</td>
+                    <td>Asfáltico</td>
+                </tr>
+            </table>
+            
+            <h3>VISCOSIDADE</h3>
+            <p>A viscosidade de um fluido indica sua resistência ao escoamento. Impacta diretamente nas operações de bombeamento, transferência e dimensionamento de equipamentos.</p>
+            
+            <h3>PARAFINAS</h3>
+            <p>São hidrocarbonetos saturados lineares de cadeia longa. Podem se depositar em tubulações e equipamentos de processo. A <span class="term">TIAC</span> (Temperatura Inicial de Aparecimento de Cristais) fornece um indício da tendência à parafinação.</p>
+            
+            <h3>AGENTES EMULSIFICANTES</h3>
+            <p>Compostos que estabilizam emulsões óleo-água:</p>
+            <ul>
+                <li><span class="term">Asfaltenos:</span> Macromoléculas de estrutura complexa com características anfifílicas</li>
+                <li><span class="term">Resinas:</span> Compostos polares que interagem com os asfaltenos</li>
+                <li><span class="term">Ácidos Naftênicos:</span> Atuam como surfactantes naturais</li>
+                <li><span class="term">Argilas:</span> Formam filmes interfaciais que estabilizam emulsões</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>6. ÁGUA PRODUZIDA</h2>
+            
+            <p>Resulta da combinação entre a água da formação e a água/vapor de injeção. Possui vários contaminantes, em proporções variáveis de acordo com o reservatório.</p>
+            
+            <h3>PRINCIPAIS CONSTITUINTES</h3>
+            <ul>
+                <li>Sais dissolvidos</li>
+                <li>Sólidos suspensos</li>
+                <li>Gases dissolvidos</li>
+                <li>Microrganismos</li>
+                <li>Óleo</li>
+            </ul>
+            
+            <h3>SAIS DISSOLVIDOS</h3>
+            <p>Os principais sais presentes são cloretos, sulfatos e carbonatos de sódio, cálcio e magnésio. A <span class="term">salinidade</span> pode variar de 5.000 a 300.000 ppm (água do mar: 35.000 ppm).</p>
+            
+            <h3>FORMAÇÃO DE INCRUSTAÇÕES</h3>
+            <div class="formula">
+                Ba²⁺ + SO₄²⁻ → BaSO₄ (incrustação)<br>
+                Sr²⁺ + SO₄²⁻ → SrSO₄ (incrustação)<br>
+                Ca²⁺ + 2HCO₃⁻ ⇄ CaCO₃ + CO₂ + H₂O
+            </div>
+            
+            <p>Nas imediações dos poços produtores e instalações de superfície pode ocorrer deposição de halita (NaCl) devido à despressurização ou aquecimento. Pode haver formação de carbonato de cálcio devido a variações de pressão, temperatura e pH.</p>
+            
+            <h3>SÓLIDOS SUSPENSOS</h3>
+            <ul>
+                <li>Areia e finos provenientes do reservatório</li>
+                <li>Fragmentos de incrustações (BaSO₄, SrSO₄, etc.)</li>
+                <li>Produtos de corrosão (FeS, Fe(OH)₃, etc.)</li>
+            </ul>
+            <p>Em caso de reinjeção de água não devidamente tratada, os sólidos podem obstruir os poros do reservatório, levando à perda de injetividade.</p>
+            
+            <h3>GASES DISSOLVIDOS</h3>
+            <p>A quantidade depende dos tipos de gases, pressão e temperatura. Principais espécies:</p>
+            <ul>
+                <li><span class="term">Hidrocarbonetos leves:</span> podem gerar atmosfera explosiva em vazamentos</li>
+                <li><span class="term">Gases ácidos:</span> podem causar corrosão das instalações</li>
+            </ul>
+            
+            <h3>MICRORGANISMOS</h3>
+            <p>Principalmente bactérias anaeróbicas. As <span class="term">Bactérias Redutoras de Sulfato (BRS)</span> são especialmente preocupantes pois:</p>
+            <ul>
+                <li>Acidificam os fluidos produzidos</li>
+                <li>Causam corrosão de instalações</li>
+                <li>Formam atmosfera tóxica com H₂S</li>
+            </ul>
+            <p>Tratamento: Injeção química de biocidas e biostáticos.</p>
+        </div>
+        
+        <div class="section">
+            <h2>LISTA DE EXERCÍCIOS</h2>
+            
+            <!-- Questões de Múltipla Escolha -->
+            <div class="exercise">
+                <h3>Exercício 1 (Múltipla Escolha)</h3>
+                <p>Quais são os três principais fluidos obtidos no processamento primário de petróleo?</p>
+                <div class="multiple-choice">
+                    <p>a) Gás combustível, óleo lubrificante e água de injeção</p>
+                    <p>b) Gás natural, óleo e água produzida</p>
+                    <p>c) Gás liquefeito, petróleo bruto e água tratada</p>
+                    <p>d) Gás de tocha, óleo diesel e água de formação</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(1)">Ver Resposta</button>
+                <div id="answer-1" class="answer">
+                    Resposta: b) Gás natural, óleo e água produzida.
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 2 (Múltipla Escolha)</h3>
+                <p>Um óleo com grau API de 35 é classificado como:</p>
+                <div class="multiple-choice">
+                    <p>a) Extraleve</p>
+                    <p>b) Leve</p>
+                    <p>c) Médio</p>
+                    <p>d) Pesado</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(2)">Ver Resposta</button>
+                <div id="answer-2" class="answer">
+                    Resposta: b) Leve (entre 33 e 40 °API)
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 3 (Múltipla Escolha)</h3>
+                <p>Em relação às associações de fases, a névoa é melhor definida como:</p>
+                <div class="multiple-choice">
+                    <p>a) Associação líquido-líquido</p>
+                    <p>b) Associação gás-líquido</p>
+                    <p>c) Associação líquido-gás</p>
+                    <p>d) Associação gás-sólido</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(3)">Ver Resposta</button>
+                <div id="answer-3" class="answer">
+                    Resposta: c) Associação líquido-gás
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 4 (Múltipla Escolha)</h3>
+                <p>Os hidratos são formados em condições de:</p>
+                <div class="multiple-choice">
+                    <p>a) Alta temperatura e alta pressão</p>
+                    <p>b) Alta temperatura e baixa pressão</p>
+                    <p>c) Baixa temperatura e alta pressão</p>
+                    <p>d) Baixa temperatura e baixa pressão</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(4)">Ver Resposta</button>
+                <div id="answer-4" class="answer">
+                    Resposta: c) Baixa temperatura e alta pressão
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 5 (Múltipla Escolha)</h3>
+                <p>Um gás natural é considerado rico quando a concentração de componentes C3+ é:</p>
+                <div class="multiple-choice">
+                    <p>a) Menor que 3% em volume</p>
+                    <p>b) Entre 3% e 5% em volume</p>
+                    <p>c) Entre 5% e 7% em volume</p>
+                    <p>d) Maior ou igual a 7% em volume</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(5)">Ver Resposta</button>
+                <div id="answer-5" class="answer">
+                    Resposta: d) Maior ou igual a 7% em volume
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 6 (Múltipla Escolha)</h3>
+                <p>Qual é a concentração de H₂S em mg/m³ considerada como limite para exposição prolongada?</p>
+                <div class="multiple-choice">
+                    <p>a) 0,01 - 0,15</p>
+                    <p>b) 10</p>
+                    <p>c) 100 - 150</p>
+                    <p>d) > 200</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(6)">Ver Resposta</button>
+                <div id="answer-6" class="answer">
+                    Resposta: b) 10 mg/m³
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 7 (Múltipla Escolha)</h3>
+                <p>O óleo produzido no campo de Tupi pelo FPSO Cidade de Angra dos Reis possui grau API médio de 30,9. Como este óleo é classificado?</p>
+                <div class="multiple-choice">
+                    <p>a) Extraleve</p>
+                    <p>b) Leve</p>
+                    <p>c) Médio</p>
+                    <p>d) Pesado</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(7)">Ver Resposta</button>
+                <div id="answer-7" class="answer">
+                    Resposta: c) Médio (entre 27 e 33 °API)
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 8 (Múltipla Escolha)</h3>
+                <p>Qual destas reações representa a formação de carbonato de cálcio na água produzida?</p>
+                <div class="multiple-choice">
+                    <p>a) Ca²⁺ + 2HCO₃⁻ → CaCO₃ + CO₂ + H₂O</p>
+                    <p>b) Ba²⁺ + SO₄²⁻ → BaSO₄</p>
+                    <p>c) Sr²⁺ + SO₄²⁻ → SrSO₄</p>
+                    <p>d) Ca²⁺ + 2Cl⁻ → CaCl₂</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(8)">Ver Resposta</button>
+                <div id="answer-8" class="answer">
+                    Resposta: a) Ca²⁺ + 2HCO₃⁻ → CaCO₃ + CO₂ + H₂O
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 9 (Múltipla Escolha)</h3>
+                <p>O que são as BRS e por que são preocupantes no processamento de petróleo?</p>
+                <div class="multiple-choice">
+                    <p>a) Bactérias Reguladoras de Sulfato - aumentam a viscosidade do óleo</p>
+                    <p>b) Bactérias Redutoras de Sílica - formam depósitos de sílica nas tubulações</p>
+                    <p>c) Bactérias Redutoras de Sulfato - acidificam os fluidos e causam corrosão</p>
+                    <p>d) Bombas Reguladoras de Salinidade - controlam a salinidade da água produzida</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(9)">Ver Resposta</button>
+                <div id="answer-9" class="answer">
+                    Resposta: c) Bactérias Redutoras de Sulfato - acidificam os fluidos e causam corrosão
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 10 (Múltipla Escolha)</h3>
+                <p>Qual o principal problema associado à presença de sólidos em separadores?</p>
+                <div class="multiple-choice">
+                    <p>a) Aumentam a viscosidade do óleo, dificultando o bombeamento</p>
+                    <p>b) Reduzem a capacidade efetiva de separação e podem obstruir internos</p>
+                    <p>c) Aumentam o teor de água no óleo tratado</p>
+                    <p>d) Reduzem a temperatura da mistura, prejudicando a separação</p>
+                </div>
+                <button class="show-answer" onclick="toggleAnswer(10)">Ver Resposta</button>
+                <div id="answer-10" class="answer">
+                    Resposta: b) Reduzem a capacidade efetiva de separação e podem obstruir internos
+                </div>
+            </div>
+            
+            <!-- Questões Discursivas -->
+            <div class="exercise">
+                <h3>Exercício 11 (Discursivo)</h3>
+                <p class="discursive">Descreva as quatro etapas principais do processamento primário de petróleo e explique a importância de cada uma delas.</p>
+                <button class="show-answer" onclick="toggleAnswer(11)">Ver Resposta</button>
+                <div id="answer-11" class="answer">
+                    Resposta: <br>
+                    1. Aquecer a mistura até a temperatura ótima: Importante para diminuir a viscosidade do óleo e facilitar a separação das fases, além de ajudar na quebra de emulsões.<br><br>
+                    2. Separar as fases óleo/gás natural/água produzida: Fundamental para obter as correntes que seguirão para tratamentos específicos. Geralmente realizada em separadores gravitacionais trifásicos.<br><br>
+                    3. Tratar cada fase separadamente: Necessário para enquadrar cada produto nas especificações requeridas para exportação, consumo ou descarte/reinjeção.<br><br>
+                    4. Dar o destino adequado a cada corrente: Essencial para o aproveitamento econômico dos produtos e para garantir o atendimento às exigências ambientais (no caso da água produzida).
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 12 (Discursivo)</h3>
+                <p class="discursive">Explique a formação de hidratos em linhas de produção de gás natural, suas consequências operacionais e possíveis métodos de prevenção.</p>
+                <button class="show-answer" onclick="toggleAnswer(12)">Ver Resposta</button>
+                <div id="answer-12" class="answer">
+                    Resposta: <br>
+                    Os hidratos são formados pela combinação entre moléculas de água e gás natural em condições de baixa temperatura e alta pressão. A estrutura cristalina formada é semelhante ao gelo, mas pode existir em temperaturas acima de 0°C se a pressão for suficientemente alta.<br><br>
+                    Consequências operacionais:<br>
+                    - Obstrução parcial ou total de linhas de produção e exportação<br>
+                    - Redução da capacidade de escoamento<br>
+                    - Danos a equipamentos como válvulas e instrumentos<br>
+                    - Paradas não programadas para remoção de hidratos<br><br>
+                    Métodos de prevenção:<br>
+                    - Injeção de inibidores termodinâmicos (metanol, etilenoglicol)<br>
+                    - Injeção de inibidores cinéticos e anti-aglomerantes<br>
+                    - Isolamento térmico das linhas<br>
+                    - Aquecimento das linhas<br>
+                    - Desidratação do gás natural
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 13 (Discursivo)</h3>
+                <p class="discursive">Discuta os fatores que influenciam na formação de emulsões óleo-água durante o processamento primário de petróleo e as técnicas utilizadas para quebrá-las.</p>
+                <button class="show-answer" onclick="toggleAnswer(13)">Ver Resposta</button>
+                <div id="answer-13" class="answer">
+                    Resposta: <br>
+                    Fatores que influenciam na formação de emulsões:<br><br>
+                    1. Agentes emulsificantes naturais presentes no óleo:<br>
+                    - Asfaltenos<br>
+                    - Resinas<br>
+                    - Ácidos naftênicos<br>
+                    - Compostos nitrogenados<br><br>
+                    2. Turbulência durante o escoamento:<br>
+                    - Passagem por chokes e válvulas<br>
+                    - Bombeamento<br>
+                    - Mudanças bruscas de direção nas tubulações<br><br>
+                    3. Presença de sólidos finos:<br>
+                    - Argilas<br>
+                    - Produtos de corrosão<br>
+                    - Parafinas precipitadas<br><br>
+                    Técnicas para quebra de emulsões:<br><br>
+                    1. Métodos químicos:<br>
+                    - Injeção de desemulsificantes (rompem o filme interfacial)<br><br>
+                    2. Métodos físicos:<br>
+                    - Aquecimento (reduz viscosidade e aumenta coalescência)<br>
+                    - Tempo de residência adequado em separadores<br>
+                    - Campo elétrico (tratadores eletrostáticos)<br>
+                    - Força centrífuga (hidrociclones)
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 14 (Discursivo)</h3>
+                <p class="discursive">Compare os óleos produzidos pela P-40 no campo de Marlim Sul (grau API 24,6) e pelo FPSO Cidade de Angra dos Reis no campo de Tupi (grau API 30,9) quanto às suas características e desafios no processamento.</p>
+                <button class="show-answer" onclick="toggleAnswer(14)">Ver Resposta</button>
+                <div id="answer-14" class="answer">
+                    Resposta: <br>
+                    Comparação entre os óleos:<br><br>
+                    P-40 (Marlim Sul - grau API 24,6):<br>
+                    - Classificado como óleo pesado (entre 19 e 27 °API)<br>
+                    - Maior viscosidade, dificultando o escoamento e bombeamento<br>
+                    - Maior tendência à formação de emulsões estáveis<br>
+                    - Maior teor de asfaltenos e resinas<br>
+                    - Necessidade de maior aquecimento para processamento<br>
+                    - Desafios: quebra de emulsões, escoamento em linhas longas, maior potência de bombeamento<br><br>
+                    
+                    FPSO Cidade de Angra dos Reis (Tupi - grau API 30,9):<br>
+                    - Classificado como óleo médio (entre 27 e 33 °API)<br>
+                    - Viscosidade moderada, facilitando o escoamento<br>
+                    - Menor teor de compostos pesados<br>
+                    - Emulsões menos estáveis e mais fáceis de tratar<br>
+                    - Menor necessidade de aquecimento<br>
+                    - Desafios: maior tendência à deposição de carbonatos (característica do pré-sal), maior presença de CO₂ nos fluidos produzidos
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <h3>Exercício 15 (Discursivo)</h3>
+                <p class="discursive">Explique os problemas causados pela deposição de sais na água produzida, detalhando os mecanismos de formação de incrustações e seus impactos nas operações de produção de petróleo.</p>
+                <button class="show-answer" onclick="toggleAnswer(15)">Ver Resposta</button>
+                <div id="answer-15" class="answer">
+                    Resposta: <br>
+                    Mecanismos de formação de incrustações:<br><br>
+                    1. Incompatibilidade entre águas:<br>
+                    - Água de formação (rica em Ba²⁺, Sr²⁺, Ca²⁺) + Água do mar injetada (rica em SO₄²⁻)<br>
+                    - Reações: Ba²⁺ + SO₄²⁻ → BaSO₄ e Sr²⁺ + SO₄²⁻ → SrSO₄<br><br>
+                    
+                    2. Mudanças nas condições termodinâmicas:<br>
+                    - Despressurização: Liberação de CO₂ da água → Aumento do pH → Precipitação de CaCO₃<br>
+                    - Aquecimento: Redução da solubilidade de sais → Precipitação de NaCl (halita)<br>
+                    - Reação: Ca²⁺ + 2HCO₃⁻ ⇄ CaCO₃ + CO₂ + H₂O<br><br>
+                    
+                    Impactos nas operações:<br><br>
+                    1. No reservatório:<br>
+                    - Redução da permeabilidade nas proximidades do poço<br>
+                    - Queda na produtividade/injetividade dos poços<br><br>
+                    
+                    2. Nos equipamentos de superfície:<br>
+                    - Redução do diâmetro interno de tubulações<br>
+                    - Bloqueio parcial ou total de linhas<br>
+                    - Redução da eficiência de trocadores de calor<br>
+                    - Danos a bombas, válvulas e instrumentos<br>
+                    - Maior consumo de energia para bombeamento<br><br>
+                    
+                    3. Métodos de controle:<br>
+                    - Injeção de inibidores de incrustação<br>
+                    - Remoção química (dissolutores)<br>
+                    - Remoção mecânica<br>
+                    - Dessulfatação da água de injeção (no caso do pré-sal)
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+```
